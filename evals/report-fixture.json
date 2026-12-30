@@ -1,0 +1,133 @@
+{
+  "source": "synthetic_readback_fixture",
+  "approval": {
+    "ownerExplicit": true,
+    "candidateDigest": "synthetic candidate",
+    "baselineDigest": "synthetic baseline",
+    "consumedOnce": true,
+    "attempts": 1,
+    "target": "DemoGraph"
+  },
+  "change": {
+    "target": "DemoGraph",
+    "cardDiff": {
+      "added": [
+        {
+          "id": "C"
+        }
+      ],
+      "deleted": [],
+      "modified": []
+    },
+    "edgeDiff": {
+      "added": [
+        {
+          "id": "AB"
+        },
+        {
+          "id": "BC"
+        }
+      ],
+      "deleted": [
+        {
+          "id": "AC"
+        }
+      ],
+      "modified": []
+    },
+    "variableDiff": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    },
+    "beforeAfter": {
+      "before": "synthetic baseline",
+      "after": "synthetic candidate"
+    },
+    "cases": {
+      "passed": 2,
+      "total": 2
+    },
+    "vendorValidation": "simulated_pass",
+    "version": {
+      "before": "fictional old",
+      "after": "fictional new"
+    },
+    "backup": {
+      "before": "fictional backup A",
+      "after": "fictional backup B"
+    },
+    "rollback": "fictional rollback",
+    "receipt": "confirmed",
+    "unknowns": []
+  },
+  "global": {
+    "before": {
+      "graphs": [
+        {
+          "id": "DemoGraph",
+          "name": "Fictional A",
+          "enabled": true,
+          "nodes": 2,
+          "edges": 1,
+          "localDefinitions": 1,
+          "digest": "synthetic old"
+        },
+        {
+          "id": "OtherGraph",
+          "name": "Fictional B",
+          "enabled": true,
+          "nodes": 3,
+          "edges": 2,
+          "localDefinitions": 1,
+          "digest": "same other"
+        }
+      ],
+      "totals": {
+        "nodes": 5,
+        "edges": 3,
+        "globalDefinitions": 1,
+        "localDefinitions": 2
+      },
+      "sharedDigest": "same shared"
+    },
+    "after": {
+      "graphs": [
+        {
+          "id": "DemoGraph",
+          "name": "Fictional A",
+          "enabled": true,
+          "nodes": 3,
+          "edges": 2,
+          "localDefinitions": 1,
+          "digest": "synthetic new"
+        },
+        {
+          "id": "OtherGraph",
+          "name": "Fictional B",
+          "enabled": true,
+          "nodes": 3,
+          "edges": 2,
+          "localDefinitions": 1,
+          "digest": "same other"
+        }
+      ],
+      "totals": {
+        "nodes": 6,
+        "edges": 4,
+        "globalDefinitions": 1,
+        "localDefinitions": 2
+      },
+      "sharedDigest": "same shared"
+    },
+    "changes": {
+      "nodes": 1,
+      "edges": 1,
+      "globalDefinitions": 0,
+      "localDefinitions": 0
+    },
+    "unexpectedOtherDiff": false,
+    "unexpectedSharedDependencyDiff": false
+  },
+  "physicalExecution": "not_proven"
+}

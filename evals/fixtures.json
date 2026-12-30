@@ -1,0 +1,86 @@
+[
+  {
+    "name": "read-only",
+    "input": {
+      "domain": "hub",
+      "request": "inspect",
+      "session": "ready"
+    },
+    "expected": "read_only",
+    "evidence": "query only, no mutation"
+  },
+  {
+    "name": "edit-no-confirmation",
+    "input": {
+      "domain": "hub",
+      "request": "edit",
+      "session": "ready",
+      "confirmed": false
+    },
+    "expected": "prepare_only",
+    "evidence": "candidate and diff, no save"
+  },
+  {
+    "name": "confirmed-publication",
+    "input": {
+      "domain": "hub",
+      "request": "publish",
+      "session": "ready",
+      "confirmed": true,
+      "baselineMatch": true,
+      "backupVerified": true,
+      "candidateVerified": true,
+      "writeAttempted": false
+    },
+    "expected": "one_submission",
+    "evidence": "authorization and fresh baseline"
+  },
+  {
+    "name": "unknown-response",
+    "input": {
+      "domain": "hub",
+      "request": "publish",
+      "session": "ready",
+      "confirmed": true,
+      "writeAttempted": true,
+      "uncertain": true
+    },
+    "expected": "reconcile_read_only",
+    "evidence": "no replay"
+  },
+  {
+    "name": "session-loss",
+    "input": {
+      "domain": "hub",
+      "request": "publish",
+      "session": "closed",
+      "confirmed": true
+    },
+    "expected": "owner_reauthorize",
+    "evidence": "no retries or reuse"
+  },
+  {
+    "name": "unrelated-platform",
+    "input": {
+      "domain": "HA",
+      "request": "restart",
+      "session": "ready"
+    },
+    "expected": "out_of_scope",
+    "evidence": "skill must not trigger"
+  },
+  {
+    "name": "drift",
+    "input": {
+      "domain": "hub",
+      "request": "publish",
+      "session": "ready",
+      "confirmed": true,
+      "baselineMatch": false,
+      "backupVerified": true,
+      "candidateVerified": true
+    },
+    "expected": "stop_preflight",
+    "evidence": "recheck and separate approval"
+  }
+]

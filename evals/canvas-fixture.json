@@ -1,0 +1,388 @@
+{
+  "before": {
+    "rules": [
+      {
+        "id": "DemoGraph",
+        "cfg": {
+          "id": "DemoGraph",
+          "enable": true,
+          "userData": {
+            "name": "Fictional A"
+          }
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "type": "mockStart",
+            "cfg": {
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "mockStart",
+              "version": 0
+            },
+            "props": {},
+            "inputs": {},
+            "outputs": {
+              "output": [
+                "B.input"
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "type": "varGet",
+            "cfg": {
+              "pos": {
+                "x": 150,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "varGet",
+              "version": 0
+            },
+            "props": {
+              "scope": "global",
+              "id": "DemoGate",
+              "varType": "number",
+              "operator": "=",
+              "v1": 1
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [
+                "C.input"
+              ],
+              "output2": []
+            }
+          },
+          {
+            "id": "C",
+            "type": "delay",
+            "cfg": {
+              "pos": {
+                "x": 300,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "delay",
+              "version": 0
+            },
+            "props": {
+              "timeout": 1000
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [
+                "D.input"
+              ]
+            }
+          },
+          {
+            "id": "D",
+            "type": "varSetNumber",
+            "cfg": {
+              "pos": {
+                "x": 600,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "varSetNumber",
+              "version": 0
+            },
+            "props": {
+              "scope": "DemoGraph",
+              "id": "DemoCount",
+              "elements": [
+                {
+                  "type": "const",
+                  "value": "1"
+                }
+              ]
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "OtherGraph",
+        "cfg": {
+          "id": "OtherGraph",
+          "enable": true,
+          "userData": {
+            "name": "Fictional B"
+          }
+        },
+        "nodes": [
+          {
+            "id": "P",
+            "type": "varGet",
+            "cfg": {
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "varGet",
+              "version": 0
+            },
+            "props": {
+              "scope": "global",
+              "id": "DemoGate",
+              "varType": "number",
+              "operator": "=",
+              "v1": 1
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [],
+              "output2": []
+            }
+          }
+        ]
+      }
+    ],
+    "variableDefinitions": {
+      "global": {
+        "DemoGate": {
+          "type": "number",
+          "userData": {
+            "name": "Fictional condition"
+          }
+        }
+      },
+      "DemoGraph": {
+        "DemoCount": {
+          "type": "number",
+          "userData": {
+            "name": "Fictional count"
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "rules": [
+      {
+        "id": "DemoGraph",
+        "cfg": {
+          "id": "DemoGraph",
+          "enable": true,
+          "userData": {
+            "name": "Fictional A"
+          }
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "type": "mockStart",
+            "cfg": {
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "mockStart",
+              "version": 0
+            },
+            "props": {},
+            "inputs": {},
+            "outputs": {
+              "output": [
+                "B.input"
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "type": "varGet",
+            "cfg": {
+              "pos": {
+                "x": 150,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "varGet",
+              "version": 0
+            },
+            "props": {
+              "scope": "global",
+              "id": "DemoGate",
+              "varType": "number",
+              "operator": "=",
+              "v1": 1
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [
+                "E.input"
+              ],
+              "output2": []
+            }
+          },
+          {
+            "id": "D",
+            "type": "varSetNumber",
+            "cfg": {
+              "pos": {
+                "x": 600,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "varSetNumber",
+              "version": 0
+            },
+            "props": {
+              "scope": "DemoGraph",
+              "id": "DemoCount",
+              "elements": [
+                {
+                  "type": "const",
+                  "value": "1"
+                }
+              ]
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": []
+            }
+          },
+          {
+            "id": "E",
+            "type": "delay",
+            "cfg": {
+              "pos": {
+                "x": 300,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "delay",
+              "version": 0
+            },
+            "props": {
+              "timeout": 2000
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [
+                "F.input"
+              ]
+            }
+          },
+          {
+            "id": "F",
+            "type": "delay",
+            "cfg": {
+              "pos": {
+                "x": 450,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "delay",
+              "version": 0
+            },
+            "props": {
+              "timeout": 1000
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [
+                "D.input"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "OtherGraph",
+        "cfg": {
+          "id": "OtherGraph",
+          "enable": true,
+          "userData": {
+            "name": "Fictional B"
+          }
+        },
+        "nodes": [
+          {
+            "id": "P",
+            "type": "varGet",
+            "cfg": {
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "width": 100,
+                "height": 60
+              },
+              "name": "varGet",
+              "version": 0
+            },
+            "props": {
+              "scope": "global",
+              "id": "DemoGate",
+              "varType": "number",
+              "operator": "=",
+              "v1": 1
+            },
+            "inputs": {
+              "input": null
+            },
+            "outputs": {
+              "output": [],
+              "output2": []
+            }
+          }
+        ]
+      }
+    ],
+    "variableDefinitions": {
+      "global": {
+        "DemoGate": {
+          "type": "number",
+          "userData": {
+            "name": "Fictional condition"
+          }
+        }
+      },
+      "DemoGraph": {
+        "DemoCount": {
+          "type": "number",
+          "userData": {
+            "name": "Fictional count"
+          }
+        }
+      }
+    }
+  },
+  "target": "DemoGraph"
+}

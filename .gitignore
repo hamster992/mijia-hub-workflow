@@ -1,0 +1,24 @@
+# 本仓库仅收录公开、脱敏的文本文档
+*
+!README.md
+!SKILL.md
+!.gitignore
+!references/
+!references/SOP.md
+!references/examples.md
+
+!references/protocol.md
+!examples/
+!examples/session-mock.cjs
+!evals/
+!evals/fixtures.json
+!evals/check.cjs
+!evals/README.md
+!references/business-testing.md
+!evals/business-logic.cjs
+!references/canvas-editing.md
+!evals/canvas-edit.cjs
+!evals/report-gate.cjs
+!evals/canvas-fixture.json
+!evals/report-fixture.json
+!LICENSE
