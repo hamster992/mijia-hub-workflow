@@ -5,7 +5,7 @@ description: 在米家中枢网关极客版中进行获授权的只读巡检、�
 
 # 米家中枢极客版维护工作流
 
-使用当前官方极客版入口，由用户在官方登录界面输入本次访问码；登录只用于当前操作。不要依赖历史常驻 WebSocket 管理程序，它已退役。仅使用经过授权、与当前页面版本匹配的能力。没有可靠入口时停止，不能自行寻找替代认证路径。
+使用当前官方极客版入口，由用户通过正常认证提供当次访问码。程序化维护通过原厂 WebSocket 安全会话进行；持续维护时可在用户授权的本地进程中保持单一连接，定期只读保活并复用连接。仅使用经过授权、与当前页面版本匹配的能力。没有可靠入口时停止，不能自行寻找替代认证路径。
 
 按任务选择阶段：
 
@@ -23,7 +23,7 @@ description: 在米家中枢网关极客版中进行获授权的只读巡检、�
 具体发布、异常和验收操作读 [references/SOP.md](references/SOP.md)；复核输出格式参考 [references/examples.md](references/examples.md)。
 
 
-程序化操作之前必须阅读 [references/protocol.md](references/protocol.md)：从当前官方页面核实 WebSocket 安全会话与原厂方法，不使用旧常驻程序或未经审核的私有适配器。会话仅在经授权的本地进程内存在，断线重新正常登录。先单独运行离线合成模板 `node examples/session-mock.cjs`；它不代表当前固件接口已验证。
+程序化操作之前必须阅读 [references/protocol.md](references/protocol.md)：从当前官方页面核实 WebSocket 安全会话与原厂方法，建立或复用经过审核的本地会话管理器（认证、只读探针、串行队列、超时与断线处理）。会话仅在经授权的本地进程内存在，不保存凭据；断线重新正常登录。先单独运行离线合成模板 `node examples/session-mock.cjs`；它不代表当前固件接口已验证。
 
 
 每次新增或修改自动化必须进行 [业务用例测试](references/business-testing.md)，运行 `node evals/business-logic.cjs` 可学习两个完全虚构的表驱动用例；独立于会话策略测试。测试不授权实际设备控制。
